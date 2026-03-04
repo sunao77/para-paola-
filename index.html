@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi mejor amiga: Paola</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #fff0f5;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='30' font-size='20'%3E💖%3C/text%3E%3Ctext x='40' y='55' font-size='20'%3E✨%3C/text%3E%3C/svg%3E");
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 179, 198, 0.4);
+            border: 4px solid #ffb3c6;
+            max-width: 450px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; font-size: 2rem; margin-top: 0; }
+        span.name { color: #ff006e; font-weight: bold; }
+        
+        .message-top {
+            font-size: 1.3rem;
+            color: #5c4d5d;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            color: #4a4e69;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 14px 22px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .yesBtn { 
+            background-color: #06d6a0; 
+            color: white; 
+            box-shadow: 0 4px 10px rgba(6, 214, 160, 0.3);
+        }
+        .yesBtn2 {
+            background-color: #118ab2;
+            color: white;
+            box-shadow: 0 4px 10px rgba(17, 138, 178, 0.3);
+        }
+
+        #noBtn { 
+            background-color: #ffd166; 
+            color: #333; 
+            position: relative; 
+            z-index: 100;
+        }
+
+        .reminders {
+            margin-top: 25px;
+            background-color: #ffe5ec;
+            padding: 18px;
+            border-radius: 20px;
+            text-align: left;
+            border: 2px dashed #ffb3c6;
+        }
+
+        .reminders h3 {
+            color: #fb6f92;
+            margin: 0 0 12px 0;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .reminders ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .reminders li {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            padding-left: 30px;
+            position: relative;
+            color: #444;
+        }
+
+        .reminders li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>¡Hola, <span class="name">Paola</span>! 💖</h1>
+        
+        <p class="message-top">"Te quiero en mi vida hoy, mañana y siempre."</p>
+        <p class="question">¿Aceptas ser mi mejor amiga?</p>
+        
+        <div class="buttons">
+            <button class="yesBtn" onclick="lanzarConfeti()">¡Obvio que sí! 🌟</button>
+            <button class="yesBtn2" onclick="lanzarConfeti()">¡Claro que sí! 🥰</button>
+            <button id="noBtn">Nop 😜</button>
+        </div>
+
+        <div class="reminders">
+            <h3>💌 Mensajitos para ti:</h3>
+            <ul>
+                <li><strong>Eres increíble y única.</strong> ¡Nunca lo olvides!</li>
+                <li><strong>Sigue adelante</strong> con esa luz que tienes, ¡puedes con todo!</li>
+                <li>Nuestra amistad es un tesoro para mí. <strong>¡Gracias por estar!</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        function lanzarConfeti() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff006e', '#06d6a0']
+              });
+              confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ffb3c6', '#ffd166']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+
+            setTimeout(() => {
+                alert('¡Eres la mejor, Paola! 🌈💖');
+            }, 500);
+        }
+
+        function escaparBoton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 30);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 30);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.max(15, x)}px`;
+            noBtn.style.top = `${Math.max(15, y)}px`;
+        }
+
+        noBtn.addEventListener('mouseover', escaparBoton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); escaparBoton(); });
+        noBtn.addEventListener('click', (e) => { e.preventDefault(); escaparBoton(); });
+    </script>
+</body>
+</html>
